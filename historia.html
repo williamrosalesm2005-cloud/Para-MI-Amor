@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#681d32">
+  <title>Nuestro libro ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="book-body">
+  <svg class="daisy-definitions" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="daisy-illustration" viewBox="0 0 140 190">
+        <path d="M70 80 C67 111 75 142 69 184" fill="none" stroke="#637d50" stroke-width="5" stroke-linecap="round"/>
+        <path d="M71 137 C50 112 30 124 68 147 C77 139 82 129 71 137Z" fill="#809765" stroke="#536d45" stroke-width="2"/>
+        <g fill="#fffdf7" stroke="#eadfce" stroke-width="1.4">
+          <ellipse cx="70" cy="39" rx="7.5" ry="18"/><ellipse cx="70" cy="39" rx="7.5" ry="18" transform="rotate(30 70 70)"/>
+          <ellipse cx="70" cy="39" rx="7.5" ry="18" transform="rotate(60 70 70)"/><ellipse cx="70" cy="39" rx="7.5" ry="18" transform="rotate(90 70 70)"/>
+          <ellipse cx="70" cy="39" rx="7.5" ry="18" transform="rotate(120 70 70)"/><ellipse cx="70" cy="39" rx="7.5" ry="18" transform="rotate(150 70 70)"/>
+          <ellipse cx="70" cy="39" rx="7.5" ry="18" transform="rotate(180 70 70)"/><ellipse cx="70" cy="39" rx="7.5" ry="18" transform="rotate(210 70 70)"/>
+          <ellipse cx="70" cy="39" rx="7.5" ry="18" transform="rotate(240 70 70)"/><ellipse cx="70" cy="39" rx="7.5" ry="18" transform="rotate(270 70 70)"/>
+          <ellipse cx="70" cy="39" rx="7.5" ry="18" transform="rotate(300 70 70)"/><ellipse cx="70" cy="39" rx="7.5" ry="18" transform="rotate(330 70 70)"/>
+        </g>
+        <circle cx="70" cy="70" r="14" fill="#efbd48" stroke="#d29a2d" stroke-width="2"/>
+        <circle cx="66" cy="66" r="3" fill="#fff0a9"/><circle cx="76" cy="73" r="2" fill="#b77920"/><circle cx="67" cy="76" r="1.7" fill="#b77920"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="book-hero">
+    <a class="back-link" href="index.html">← Volver a nuestros recuerdos</a>
+    <div class="hero-daisies" aria-hidden="true">
+      <svg class="daisy daisy-hero daisy-hero-left" viewBox="0 0 140 190"><use href="#daisy-illustration"/></svg>
+      <svg class="daisy daisy-hero daisy-hero-right" viewBox="0 0 140 190"><use href="#daisy-illustration"/></svg>
+    </div>
+    <p class="eyebrow">un recuerdo en cada página</p>
+    <h1>Nuestro libro<br><em>de recuerdos</em></h1>
+    <p class="intro">Un libro que iremos llenando de instantes para volver a vivir.</p>
+  </header>
+
+  <main class="reader-main">
+    <section class="book-scene" id="book-scene" aria-label="Libro interactivo de recuerdos">
+      <div class="closed-book" id="closed-book">
+        <div class="closed-book-pages" aria-hidden="true"></div>
+        <div class="closed-book-back" aria-hidden="true"></div>
+        <div class="closed-book-spine" aria-hidden="true"></div>
+        <div class="closed-book-cover" id="closed-book-cover">
+          <div class="closed-cover-frame">
+            <p class="eyebrow">nuestros momentos</p>
+            <svg class="daisy daisy-cover" viewBox="0 0 140 190" aria-hidden="true"><use href="#daisy-illustration"/></svg>
+            <h2>Una historia<br><em>para guardar</em></h2>
+            <span class="cover-heart" aria-hidden="true">♡</span>
+            <button class="book-open-button" id="book-open" type="button">Abrir nuestro libro <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </div>
+
+      <section class="reader-open" id="reader-open" aria-label="Páginas del libro" hidden>
+        <div class="reader-spread" id="reader-spread">
+          <article class="reader-page reader-page-left" id="reader-left" aria-live="polite">
+            <p class="reader-page-number"></p>
+            <div class="reader-page-photo-frame"><img class="reader-page-photo" alt=""></div>
+            <p class="reader-page-label">un recuerdo nuestro</p>
+            <h2 class="reader-page-title"></h2>
+            <p class="reader-page-text"></p>
+            <div class="reader-endpaper-content" hidden>
+              <svg class="daisy endpaper-daisy" viewBox="0 0 140 190" aria-hidden="true"><use href="#daisy-illustration"/></svg>
+              <p class="reader-page-label">una pausa en nuestra historia</p>
+              <h2>Un instante bonito</h2>
+              <p class="reader-endpaper-description">Cada recuerdo ocupa un lugar especial en esta historia.</p>
+            </div>
+            <section class="reader-quiz" hidden>
+              <h2 class="quiz-question">¿Qué significó para vos?</h2>
+              <form class="quiz-form">
+                <label class="quiz-answer-label">Escribe lo que sientes
+                  <textarea class="quiz-answer" rows="5" maxlength="600" required></textarea>
+                </label>
+                <button class="quiz-submit" type="submit">Guardar mi respuesta ♡</button>
+                <p class="quiz-save-status" role="status" aria-live="polite"></p>
+              </form>
+              <div class="quiz-answer-reveal" hidden>
+                <p class="quiz-response-text"></p>
+                <p class="quiz-signature">— Mariana</p>
+                <button class="quiz-replay-song" type="button" hidden>Volver a escuchar la canción ♡</button>
+              </div>
+            </section>
+          </article>
+          <article class="reader-page reader-page-right" id="reader-right" aria-live="polite">
+            <p class="reader-page-number"></p>
+            <div class="reader-page-photo-frame"><img class="reader-page-photo" alt=""></div>
+            <p class="reader-page-label">un recuerdo nuestro</p>
+            <h2 class="reader-page-title"></h2>
+            <p class="reader-page-text"></p>
+            <div class="reader-endpaper-content" hidden>
+              <svg class="daisy endpaper-daisy" viewBox="0 0 140 190" aria-hidden="true"><use href="#daisy-illustration"/></svg>
+              <p class="reader-page-label">una pausa en nuestra historia</p>
+              <h2>Un instante bonito</h2>
+              <p class="reader-endpaper-description">Algunas páginas también se disfrutan despacio.</p>
+            </div>
+            <section class="reader-quiz" hidden>
+              <h2 class="quiz-question">¿Qué significó para vos?</h2>
+              <form class="quiz-form">
+                <label class="quiz-answer-label">Escribe lo que sientes
+                  <textarea class="quiz-answer" rows="5" maxlength="600" required></textarea>
+                </label>
+                <button class="quiz-submit" type="submit">Guardar mi respuesta ♡</button>
+                <p class="quiz-save-status" role="status" aria-live="polite"></p>
+              </form>
+              <div class="quiz-answer-reveal" hidden>
+                <p class="quiz-response-text"></p>
+                <p class="quiz-signature">— Mariana</p>
+                <button class="quiz-replay-song" type="button" hidden>Volver a escuchar la canción ♡</button>
+              </div>
+            </section>
+          </article>
+          <div class="page-turn-overlay" id="page-turn-overlay" aria-hidden="true" hidden></div>
+        </div>
+        <nav class="reader-controls" aria-label="Controles del libro">
+          <button class="reader-button" id="reader-prev" type="button" aria-label="Páginas anteriores">← <span>Anterior</span></button>
+          <div class="reader-progress">
+            <span class="reader-count" id="reader-count" aria-live="polite"></span>
+            <div class="reader-progress-track"><span class="reader-progress-fill" id="reader-progress-fill"></span></div>
+          </div>
+          <button class="reader-button reader-button-next" id="reader-next" type="button" aria-label="Páginas siguientes"><span>Siguiente</span> →</button>
+        </nav>
+      </section>
+    </section>
+  </main>
+
+  <div class="song-modal" id="song-modal" role="dialog" aria-modal="true" aria-labelledby="song-modal-title" hidden>
+    <div class="song-modal-card">
+      <button class="song-modal-close" id="song-modal-close" type="button" aria-label="Cerrar ventana">×</button>
+      <h2 class="song-modal-title" id="song-modal-title"></h2>
+      <img class="song-surprise-image" id="song-modal-image" src="fotos/sorpresa.png" alt="Imagen sorpresa">
+      <audio class="song-player" id="song-player" controls preload="metadata" src="fotos/pienso-en-ti.mp3">Tu navegador no puede reproducir este audio.</audio>
+    </div>
+  </div>
+
+  <footer>hecho con amor ♡</footer>
+  <script>
+    // Las fotos y las frases ocupan páginas distintas y se alternan.
+    const albumPhotos = [
+      { photo: 'fotos/album-01.jpeg', alt: 'Un beso juntos en casa' },
+      { photo: 'fotos/album-02.jpeg', alt: 'Un beso bajo las luces de la noche' },
+      { photo: 'fotos/album-03.jpeg', alt: 'Una selfie divertida juntos' },
+      { photo: 'fotos/album-04.jpeg', alt: 'Un momento divertido en casa' },
+      { photo: 'fotos/album-05.jpeg', alt: 'Mariana con un balde de dulces' },
+      { photo: 'fotos/album-06.jpeg', alt: 'Una foto juntos frente al espejo' },
+      { photo: 'fotos/album-07.jpeg', alt: 'Un primer plano de nuestros rostros' },
+      { photo: 'fotos/album-08.jpeg', alt: 'Un abrazo juntos en el sofá' },
+      { photo: 'fotos/album-09.jpeg', alt: 'Un momento de descanso juntos' },
+      { photo: 'fotos/album-10.jpeg', alt: 'Un beso mientras descansamos' },
+      { photo: 'fotos/album-11.jpeg', alt: 'Un retrato juntos frente al espejo' },
+      { photo: 'fotos/album-12.jpeg', alt: 'Un ramo de flores especial' }
+    ];
+    const loveNotes = [
+      { title: 'Elegirnos cada día', text: 'No necesito que nuestra historia sea perfecta; me encanta que sea nuestra, hecha de risas, conversaciones largas, mensajes bonitos y recuerdos que guardo con todo mi corazón. Cada día a tu lado, incluso desde lejos, se vuelve parte de mi historia favorita.' },
+      { title: 'Cuando tengamos una discusión', text: 'Sé que no siempre vamos a pensar igual, pero quiero que en los momentos difíciles podamos escucharnos y buscar juntos una salida. Para mí, lo nuestro merece paciencia, respeto y ganas de entendernos.' },
+      { title: 'Luchar juntos', text: 'A tu lado he descubierto que el amor también vive en los detalles: en una palabra bonita, en una llamada inesperada y en saber que, aunque haya kilómetros, seguimos compartiendo la vida.' },
+      { title: 'Qué suerte encontrarte', text: 'A veces me quedo pensando en lo afortunado que soy por haberte encontrado. Entre tantas personas y caminos, la vida me cruzó contigo, y desde entonces hay canciones, lugares y pequeños momentos que me recuerdan a ti.' },
+      { title: 'Me enamora quién eres', text: 'Me enamora tu forma de ser: tus sonrisas, tus ocurrencias, tu mirada y esa manera tan tuya de hacer que cualquier momento tenga algo especial. Cada día encuentro una razón nueva para admirarte.' },
+      { title: 'Construir un futuro', text: 'Sueño con una casita contigo, con cocinarte algo rico, abrazarte al final del día y conocer muchos lugares de tu mano. Me ilusiona imaginar todos los recuerdos bonitos que todavía nos esperan.' },
+      { title: 'Nuestros momentos', text: 'Quiero celebrar contigo los días especiales y también esos ratitos simples que terminan siendo mis favoritos: reírnos, hablar de cualquier cosa y sentir que el tiempo se pasa volando.' },
+      { title: 'Aunque haya distancia', text: 'Los kilómetros no cambian lo mucho que estás presente en mis días. Me encanta recibir un mensaje tuyo, escuchar tu voz y sentir que, aunque estemos lejos, hay un pedacito de ti acompañándome.' },
+      { title: 'Sentirnos seguros', text: 'Quiero que conmigo siempre puedas ser tú misma: reírte fuerte, contarme tus sueños y sentirte querida tal como eres. Yo quiero seguir conociendo cada parte de ti y hacerte sentir cuánto te admiro.' },
+      { title: 'El amor que quiero contigo', text: 'Amor, este primer capítulo contigo ya se volvió uno de mis recuerdos favoritos. Quiero seguir sumando canciones, viajes, abrazos pendientes y mil historias más. Me hace feliz imaginar todo lo bonito que todavía podemos vivir juntos.' }
+    ];
+    const memories = [];
+    const quizMemories = [
+      { type: 'quiz', id: 'pregunta_1', title: 'Una pregunta para ti', question: '¿Qué significó para vos?', songTitle: 'Pienso en ti', songImage: 'fotos/sorpresa.png', songAlt: 'Imagen de la canción Pienso en ti', songAudio: 'fotos/pienso-en-ti.mp3' },
+      { type: 'quiz', id: 'pregunta_2', title: 'Una pregunta para ti', question: '¿Qué sientes cuando estamos juntos y todo lo demás desaparece?', songTitle: 'This Is What Falling in Love Feels Like — Leon Leiden Remix', songImage: 'fotos/florecer.png', songAlt: 'Árboles en flor con una mariposa azul', songAudio: 'fotos/jvke-falling-in-love.mp3' }
+    ];
+    albumPhotos.forEach((photo, index) => {
+      memories.push({ type: 'photo', ...photo });
+      if (loveNotes[index]) memories.push({ type: 'quote', ...loveNotes[index] });
+      if (index === 2) memories.push(quizMemories[0]);
+    });
+    memories.push(quizMemories[1]);
+    memories.push({ type: 'ending' });
+
+    const closedBook = document.querySelector('#closed-book');
+    const closedCover = document.querySelector('#closed-book-cover');
+    const openBook = document.querySelector('#reader-open');
+    const spread = document.querySelector('#reader-spread');
+    const leftPage = document.querySelector('#reader-left');
+    const rightPage = document.querySelector('#reader-right');
+    const turnOverlay = document.querySelector('#page-turn-overlay');
+    const previousButton = document.querySelector('#reader-prev');
+    const nextButton = document.querySelector('#reader-next');
+    const countLabel = document.querySelector('#reader-count');
+    const progressFill = document.querySelector('#reader-progress-fill');
+    const songModal = document.querySelector('#song-modal');
+    const songModalTitle = document.querySelector('#song-modal-title');
+    const songModalImage = document.querySelector('#song-modal-image');
+    const songPlayer = document.querySelector('#song-player');
+    const closeSongButton = document.querySelector('#song-modal-close');
+    const mobileLayout = window.matchMedia('(max-width: 650px)');
+    let currentView = 0;
+    let turning = false;
+    const quizResponses = {};
+    let activeQuizId = 'pregunta_1';
+    let activeReplayButton = null;
+    let lastLayoutWasMobile = mobileLayout.matches;
+
+    function desktopViews() {
+      const views = [];
+      let pendingPhoto = null;
+      memories.forEach((memory, index) => {
+        if (memory.type === 'quiz' || memory.type === 'ending') {
+          if (pendingPhoto !== null) {
+            views.push([pendingPhoto, null]);
+            pendingPhoto = null;
+          }
+          views.push([null, index]);
+        } else if (pendingPhoto === null) {
+          pendingPhoto = index;
+        } else {
+          views.push([pendingPhoto, index]);
+          pendingPhoto = null;
+        }
+      });
+      if (pendingPhoto !== null) views.push([pendingPhoto, null]);
+      return views;
+    }
+
+    function viewCount() {
+      return mobileLayout.matches ? memories.length : desktopViews().length;
+    }
+
+    function viewIndexes(view) {
+      if (mobileLayout.matches) return [null, view];
+      return desktopViews()[view] || [null, null];
+    }
+
+    function isFeatureView(view) {
+      const [leftIndex, rightIndex] = viewIndexes(view);
+      return [leftIndex, rightIndex].some((index) => index !== null && ['quiz', 'ending'].includes(memories[index]?.type));
+    }
+
+    function fillPage(element, memory, index, showEndpaper = false) {
+      const normalParts = ['.reader-page-number', '.reader-page-photo-frame', '.reader-page-label', '.reader-page-title', '.reader-page-text'];
+      const endpaper = element.querySelector('.reader-endpaper-content');
+      const quiz = element.querySelector('.reader-quiz');
+      if ((!memory && showEndpaper) || memory?.type === 'ending') {
+        element.hidden = false;
+        element.classList.add('reader-page-endpaper');
+        element.classList.remove('reader-page-quiz');
+        element.classList.remove('reader-page-photo-only', 'reader-page-quote', 'reader-page-answer');
+        normalParts.forEach((selector) => { element.querySelector(selector).hidden = true; });
+        quiz.hidden = true;
+        endpaper.hidden = false;
+        const isEnding = memory?.type === 'ending';
+        const endpaperLabel = endpaper.querySelector('.reader-page-label');
+        const endpaperTitle = endpaper.querySelector('h2');
+        const endpaperDescription = endpaper.querySelector('.reader-endpaper-description');
+        endpaperLabel.hidden = !isEnding;
+        endpaperTitle.hidden = !isEnding;
+        endpaperDescription.hidden = !isEnding;
+        endpaperLabel.textContent = isEnding ? 'nuestro primer mes' : '';
+        endpaperTitle.textContent = isEnding ? 'La historia continúa' : '';
+        endpaperDescription.textContent = isEnding
+          ? 'Este primer mes contigo me regaló momentos que ya guardo con muchísimo cariño. Gracias por cada sonrisa, cada abrazo y por hacerme sentir cerca de ti, incluso con kilómetros de por medio. Me hace ilusión seguir creando recuerdos, aprendiendo y eligiéndonos. Feliz primer mes, amor.'
+          : '';
+        return;
+      }
+      element.classList.remove('reader-page-endpaper');
+      element.classList.toggle('reader-page-quiz', memory?.type === 'quiz');
+      element.classList.toggle('reader-page-photo-only', memory?.type === 'photo');
+      element.classList.toggle('reader-page-quote', memory?.type === 'quote');
+      element.classList.remove('reader-page-answer');
+      endpaper.hidden = true;
+      if (!memory) {
+        element.hidden = true;
+        return;
+      }
+      element.hidden = false;
+      normalParts.forEach((selector) => {
+        const isVisible = memory.type === 'quiz'
+          ? false
+          : memory.type === 'photo'
+            ? selector === '.reader-page-photo-frame'
+            : selector === '.reader-page-text';
+        element.querySelector(selector).hidden = !isVisible;
+      });
+      quiz.hidden = memory.type !== 'quiz';
+      const image = element.querySelector('.reader-page-photo');
+      if (memory.type === 'quiz') {
+        quiz.dataset.questionId = memory.id;
+        image.removeAttribute('src');
+        element.querySelector('.quiz-question').textContent = memory.question;
+        const form = quiz.querySelector('.quiz-form');
+        const reveal = quiz.querySelector('.quiz-answer-reveal');
+        if (quizResponses[memory.id]) {
+          form.hidden = true;
+          quiz.querySelector('.quiz-question').hidden = true;
+          reveal.hidden = false;
+          reveal.querySelector('.quiz-response-text').textContent = quizResponses[memory.id];
+          reveal.querySelector('.quiz-replay-song').hidden = false;
+          element.classList.add('reader-page-answer');
+        } else {
+          form.hidden = false;
+          quiz.querySelector('.quiz-question').hidden = false;
+          quiz.querySelector('.quiz-answer').value = '';
+          reveal.hidden = true;
+        }
+      } else if (memory.type === 'photo') {
+        const photoFrame = image.closest('.reader-page-photo-frame');
+        photoFrame.classList.remove('photo-unavailable');
+        photoFrame.hidden = false;
+        if (memory.photo) {
+          image.onerror = () => photoFrame.classList.add('photo-unavailable');
+          image.src = memory.photo;
+          image.alt = memory.alt;
+        } else {
+          image.removeAttribute('src');
+          photoFrame.hidden = true;
+        }
+      } else {
+        element.querySelector('.reader-page-label').hidden = true;
+        element.querySelector('.reader-page-title').textContent = memory.title;
+        element.querySelector('.reader-page-text').textContent = memory.text;
+      }
+    }
+
+    function renderView(view) {
+      const [leftIndex, rightIndex] = viewIndexes(view);
+      const featureView = isFeatureView(view);
+      spread.classList.toggle('reader-spread-featured', featureView && !mobileLayout.matches);
+      const showLeftEndpaper = !mobileLayout.matches && leftIndex === null && !featureView;
+      const showRightEndpaper = !mobileLayout.matches && rightIndex === null;
+      fillPage(leftPage, leftIndex === null ? null : memories[leftIndex], leftIndex, showLeftEndpaper);
+      fillPage(rightPage, rightIndex === null ? null : memories[rightIndex], rightIndex, showRightEndpaper);
+      countLabel.textContent = `${view + 1} / ${viewCount()}`;
+      progressFill.style.width = `${((view + 1) / viewCount()) * 100}%`;
+      previousButton.disabled = view === 0;
+      nextButton.disabled = view === viewCount() - 1;
+    }
+
+    function turnPage(direction) {
+      const target = currentView + direction;
+      if (turning || target < 0 || target >= viewCount()) return false;
+      turning = true;
+      if (isFeatureView(currentView) || isFeatureView(target)) {
+        renderView(target);
+        spread.classList.remove('spread-feature-arrive');
+        void spread.offsetWidth;
+        spread.classList.add('spread-feature-arrive');
+        window.setTimeout(() => {
+          currentView = target;
+          spread.classList.remove('spread-feature-arrive');
+          turning = false;
+        }, 420);
+        return true;
+      }
+      const oldPage = rightPage.cloneNode(true);
+      oldPage.removeAttribute('id');
+      oldPage.classList.remove('reader-page-right');
+      oldPage.classList.add('turning-sheet');
+      oldPage.setAttribute('aria-hidden', 'true');
+      turnOverlay.replaceChildren(oldPage);
+      turnOverlay.hidden = false;
+      turnOverlay.classList.remove('turn-forward', 'turn-backward');
+      renderView(target);
+      if (!mobileLayout.matches) {
+        leftPage.classList.remove('page-refresh');
+        void leftPage.offsetWidth;
+        leftPage.classList.add('page-refresh');
+      }
+      turnOverlay.classList.add(direction > 0 ? 'turn-forward' : 'turn-backward');
+
+      window.setTimeout(() => {
+        currentView = target;
+        turnOverlay.hidden = true;
+        turnOverlay.classList.remove('turn-forward', 'turn-backward');
+        leftPage.classList.remove('page-refresh');
+        turning = false;
+      }, 720);
+      return true;
+    }
+
+    async function turnToMemory(memoryIndex) {
+      const targetView = mobileLayout.matches
+        ? memoryIndex
+        : desktopViews().findIndex(([leftIndex, rightIndex]) => leftIndex === memoryIndex || rightIndex === memoryIndex);
+      if (targetView < 0) return;
+      while (currentView !== targetView) {
+        const direction = targetView > currentView ? 1 : -1;
+        if (!turnPage(direction)) break;
+        await new Promise((resolve) => window.setTimeout(resolve, 750));
+      }
+    }
+
+    document.querySelector('#book-open').addEventListener('click', async () => {
+      await Promise.all(quizMemories.map(async (memory) => {
+        try {
+          const response = await fetch(`/api/respuesta?id=${encodeURIComponent(memory.id)}`);
+          if (response.ok) {
+            const result = await response.json();
+            quizResponses[memory.id] = result.respuesta || '';
+          }
+        } catch {
+          // El libro sigue funcionando aunque no haya conexión al servidor.
+        }
+      }));
+      closedBook.classList.add('book-opening');
+      window.setTimeout(() => {
+        closedBook.hidden = true;
+        openBook.hidden = false;
+        openBook.classList.add('spread-opening');
+        renderView(0);
+      }, 620);
+    });
+    previousButton.addEventListener('click', () => turnPage(-1));
+    nextButton.addEventListener('click', () => turnPage(1));
+    function closeSongModal() {
+      if (songModal.hidden) return;
+      songModal.hidden = true;
+      document.body.classList.remove('song-modal-open');
+      songModal.classList.remove('song-needs-play');
+      songPlayer.pause();
+      try { songPlayer.currentTime = 0; } catch { /* el audio aún puede no tener metadatos */ }
+      if (activeReplayButton) {
+        activeReplayButton.hidden = false;
+        activeReplayButton.focus();
+      }
+      else nextButton.focus();
+    }
+
+    function openSongModal(questionId = activeQuizId) {
+      activeQuizId = questionId;
+      const questionMemory = quizMemories.find((memory) => memory.id === questionId);
+      if (!questionMemory) return;
+      songModalTitle.textContent = questionMemory.songTitle;
+      songModalImage.src = questionMemory.songImage;
+      songModalImage.alt = questionMemory.songAlt;
+      songPlayer.pause();
+      songPlayer.src = questionMemory.songAudio;
+      songPlayer.load();
+      songModal.hidden = false;
+      document.body.classList.add('song-modal-open');
+      songModal.classList.remove('song-needs-play');
+      try { songPlayer.currentTime = 0; } catch { /* el audio aún puede no tener metadatos */ }
+      closeSongButton.focus();
+      try {
+        songPlayer.play().catch(() => songModal.classList.add('song-needs-play'));
+      } catch {
+        songModal.classList.add('song-needs-play');
+      }
+    }
+
+    openBook.addEventListener('input', (event) => {
+      if (event.target.matches('.quiz-answer')) event.target.setCustomValidity('');
+    });
+    openBook.addEventListener('submit', async (event) => {
+      const form = event.target.closest('.quiz-form');
+      if (!form) return;
+      event.preventDefault();
+      const answerField = form.querySelector('.quiz-answer');
+      const answer = answerField.value.trim();
+      answerField.setCustomValidity(answer ? '' : 'Escribe tu respuesta antes de continuar.');
+      if (!answer) {
+        answerField.reportValidity();
+        return;
+      }
+      const submitButton = form.querySelector('.quiz-submit');
+      const saveStatus = form.querySelector('.quiz-save-status');
+      const questionId = form.closest('.reader-quiz').dataset.questionId;
+      submitButton.disabled = true;
+      saveStatus.textContent = 'Guardando tu respuesta…';
+      try {
+        const response = await fetch('/api/respuesta', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: questionId, respuesta: answer })
+        });
+        let result = {};
+        try { result = await response.json(); } catch { /* respuesta no JSON */ }
+        if (!response.ok) throw new Error(result.error || 'No se pudo guardar.');
+      } catch (error) {
+        saveStatus.textContent = error instanceof TypeError
+          ? 'No se pudo conectar con el servidor. Abre el libro desde el enlace publicado o inicia la app con «python app.py»; abrir el HTML directamente no guarda la respuesta.'
+          : error.message || 'No se pudo guardar. Revisa tu conexión e intenta de nuevo.';
+        submitButton.disabled = false;
+        return;
+      }
+      quizResponses[questionId] = answer;
+      activeQuizId = questionId;
+      const page = form.closest('.reader-page');
+      activeReplayButton = page.querySelector('.quiz-replay-song');
+      form.hidden = true;
+      page.querySelector('.quiz-question').hidden = true;
+      page.querySelector('.quiz-answer-reveal').hidden = false;
+      page.querySelector('.quiz-response-text').textContent = answer;
+      page.classList.add('reader-page-answer');
+      openSongModal(questionId);
+    });
+    openBook.addEventListener('click', (event) => {
+      const replayButton = event.target.closest('.quiz-replay-song');
+      if (!replayButton) return;
+      activeReplayButton = replayButton;
+      const questionId = replayButton.closest('.reader-quiz').dataset.questionId;
+      openSongModal(questionId);
+    });
+    closeSongButton.addEventListener('click', closeSongModal);
+    songPlayer.addEventListener('ended', closeSongModal);
+    songModal.addEventListener('click', (event) => {
+      if (event.target === songModal) closeSongModal();
+    });
+
+    let touchStartX = null;
+    spread.addEventListener('touchstart', (event) => { touchStartX = event.changedTouches[0].screenX; }, { passive: true });
+    spread.addEventListener('touchend', (event) => {
+      if (touchStartX === null) return;
+      const distance = event.changedTouches[0].screenX - touchStartX;
+      touchStartX = null;
+      if (Math.abs(distance) > 55) turnPage(distance < 0 ? 1 : -1);
+    }, { passive: true });
+    document.addEventListener('keydown', (event) => {
+      if (!songModal.hidden) {
+        if (event.key === 'Escape') closeSongModal();
+        return;
+      }
+      if (openBook.hidden) return;
+      if (event.key === 'ArrowRight') turnPage(1);
+      if (event.key === 'ArrowLeft') turnPage(-1);
+    });
+    mobileLayout.addEventListener('change', () => {
+      if (!openBook.hidden && !turning) {
+        let memoryAnchor = currentView;
+        if (!lastLayoutWasMobile) {
+          const [leftIndex, rightIndex] = desktopViews()[currentView] || [null, null];
+          memoryAnchor = rightIndex ?? leftIndex ?? 0;
+        }
+        lastLayoutWasMobile = mobileLayout.matches;
+        if (mobileLayout.matches) {
+          currentView = Math.min(memoryAnchor, memories.length - 1);
+        } else {
+          currentView = Math.max(0, desktopViews().findIndex(([leftIndex, rightIndex]) => leftIndex === memoryAnchor || rightIndex === memoryAnchor));
+        }
+        renderView(currentView);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,7 +1,8 @@
 """Servidor local para ver la página desde esta PC y la red Wi-Fi local."""
 import os
 import socket
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+from app import app
 
 
 def get_local_ip():
@@ -16,7 +17,6 @@ def get_local_ip():
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", "8000"))
-    address = ("0.0.0.0", port)
     print(f"En esta PC: http://127.0.0.1:{port}")
     print(f"En otra PC conectada al mismo Wi-Fi: http://{get_local_ip()}:{port}")
-    ThreadingHTTPServer(address, SimpleHTTPRequestHandler).serve_forever()
+    app.run(host="0.0.0.0", port=port)

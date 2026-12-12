@@ -25,6 +25,10 @@ h1 { font-size: clamp(3.4rem, 10vw, 7.5rem); line-height: 1.03; margin: .6rem 0 
 h1 em { color: #f4c4c1; font-weight: 500; }
 .intro { color: #f2dedb; font-size: 1rem; }
 .hero .intro { animation: hero-enter 1s .4s both; }
+.hero .hero-advent-link { display: inline-flex; align-items: center; gap: .6rem; margin-top: .9rem; padding: .7rem 1.05rem; border: 1px solid #f4c4c180; border-radius: 999px; color: #fff8f2; background: #ffffff0d; font-size: .84rem; font-weight: 600; text-decoration: none; }
+.hero-advent-link span { color: #f5d49c; }
+.hero .hero-advent-link:hover { background: #ffffff22; }
+.hero-advent-link:focus-visible { outline: 2px solid #fff8f2; outline-offset: 4px; }
 .scroll-cue { position: absolute; bottom: 2.3rem; display: grid; gap: .35rem; color: #f8e9e5; text-decoration: none; font-size: .76rem; letter-spacing: .08em; }
 .hero .scroll-cue { animation: hero-enter .9s .65s both; }
 .scroll-cue b { font-size: 1.4rem; font-weight: 400; }

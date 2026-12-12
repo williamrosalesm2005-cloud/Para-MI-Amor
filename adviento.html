@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#421321">
+  <title>Adviento para mi Koalita ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="adviento.css?v=concierto-canciones-v1">
+  <link rel="stylesheet" href="calendario/recuerdos.css?v=casilla15-fechas-v1">
+  <link rel="stylesheet" href="calendario/juegos.css?v=reflexion21-v8">
+  <link rel="stylesheet" href="calendario/sonido.css?v=casilla6-casete-v1">
+  <link rel="stylesheet" href="calendario/escenas.css?v=fuegos22-v2">
+  <script src="adviento.js?v=calendario-desde-dia-1" type="module"></script>
+</head>
+<body class="advent-body">
+  <header class="advent-hero">
+    <div class="advent-hero-inner">
+      <a class="advent-back" href="index.html"><span aria-hidden="true">←</span> Volver al inicio</a>
+      <div class="advent-hero-copy">
+        <h1>Adviento para <br><em>mi Koalita</em></h1>
+      </div>
+      <div class="advent-ornament" aria-hidden="true">
+        <span class="advent-ornament-heart">♡</span>
+        <span class="advent-ornament-star">✦</span>
+        <span class="advent-ornament-spark">✧</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="advent-main" aria-label="Calendario de Adviento">
+    <div class="advent-toolbar" id="advent-toolbar" hidden>
+      <p class="advent-status" id="advent-status" role="status"></p>
+      <div class="advent-progress">
+        <label for="advent-progress">Casillas abiertas <span id="advent-count">0 de 24</span></label>
+        <progress id="advent-progress" max="24" value="0"></progress>
+      </div>
+      <button class="advent-continue" id="advent-continue" type="button" hidden>
+        Continuar <span aria-hidden="true">→</span>
+      </button>
+    </div>
+    <ol class="advent-grid" id="advent-grid" aria-label="Casillas del calendario"></ol>
+    <noscript><p>Activa JavaScript para abrir las casillas del calendario.</p></noscript>
+  </main>
+
+  <dialog class="advent-dialog" id="advent-dialog" aria-labelledby="advent-slot-title">
+    <div class="advent-letter">
+      <button class="advent-close" type="button" aria-label="Cerrar casilla" autofocus>×</button>
+      <span id="advent-slot-title" hidden></span>
+      <div id="advent-interior"></div>
+    </div>
+  </dialog>
+
+  <dialog class="concert-dialog" id="advent-concert" aria-labelledby="concert-title">
+    <section class="concert-scene">
+      <div class="concert-camera">
+        <canvas class="concert-performance" width="768" height="512" data-stage="fotos/concierto-soda-stereo.jpg"
+          role="img" aria-label="Dos guitarristas y un baterista tocando en un escenario de rock"></canvas>
+        <div class="concert-lighting" aria-hidden="true">
+          <span class="concert-spotlight"></span>
+          <span class="concert-spotlight"></span>
+          <span class="concert-spotlight"></span>
+        </div>
+      </div>
+      <h2 class="concert-title" id="concert-title">Soda Stereo</h2>
+      <button class="concert-close" id="concert-close" type="button" aria-label="Cerrar concierto">×</button>
+      <p class="concert-dedication">Para mi Koalita <span aria-hidden="true">♡</span></p>
+    </section>
+    <div class="concert-controls">
+      <button class="concert-motion" type="button" aria-label="Reproducir concierto"><span aria-hidden="true">▶</span></button>
+      <label class="concert-track">
+        <span>Canción</span>
+        <select class="concert-song">
+          <option value="">Sin música</option>
+          <option value="fotos/soda-stereo-tratame-suavemente.mp3">Trátame Suavemente</option>
+          <option value="fotos/soda-stereo-entre-canibales.mp3">Entre Caníbales</option>
+          <option value="fotos/soda-stereo-en-la-ciudad-de-la-furia.mp3">En la Ciudad de la Furia</option>
+        </select>
+      </label>
+      <p class="concert-status" role="status" hidden></p>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -212,6 +212,20 @@ def timeline():
     return send_from_directory(BASE_DIR, "historia.html")
 
 
+@app.get("/adviento.html", defaults={"filename": "adviento.html"})
+@app.get("/adviento.css", defaults={"filename": "adviento.css"})
+@app.get("/adviento.js", defaults={"filename": "adviento.js"})
+def advent_asset(filename):
+    return send_from_directory(BASE_DIR, filename)
+
+
+@app.get("/calendario/<filename>")
+def advent_experience_asset(filename):
+    if Path(filename).suffix not in {".css", ".js"}:
+        abort(404)
+    return send_from_directory(BASE_DIR / "calendario", filename)
+
+
 @app.get("/fotos/<path:filename>")
 def photo(filename):
     if Path(filename).name != filename:

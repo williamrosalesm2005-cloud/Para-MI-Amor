@@ -1,0 +1,959 @@
+.recuerdos-instructions,
+.recuerdos-copy {
+  margin: 0;
+  color: #6d4551;
+  line-height: 1.55;
+}
+
+.recuerdos-copy {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.recuerdos-envelope-scene,
+.recuerdos-capsule {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+}
+
+.recuerdos-envelope-scene {
+  position: relative;
+  width: min(100%, 23rem);
+  padding-top: 0;
+  transition: padding-top .58s cubic-bezier(.2,.75,.18,1);
+}
+
+.recuerdos-envelope-scene.is-open { padding-top: min(10rem, 27vh); }
+
+.recuerdos-envelope {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 23rem;
+  height: 12rem;
+  min-height: 12rem;
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  border-radius: .85rem;
+  color: #3f2330;
+  background: transparent;
+  perspective: 900px;
+  cursor: pointer;
+}
+
+.recuerdos-envelope-back,
+.recuerdos-envelope-front,
+.recuerdos-envelope-flap {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: .8rem;
+  pointer-events: none;
+}
+
+.recuerdos-envelope-back {
+  border: 1px solid #b87476;
+  background: linear-gradient(145deg, #e6aa9c, #c97578);
+  box-shadow: 0 .65rem 1.2rem #5e293133, inset 0 0 0 .32rem #fff2;
+}
+
+.recuerdos-envelope-front {
+  z-index: 3;
+  background: linear-gradient(135deg, #e9b3a3, #c76f76);
+  clip-path: polygon(0 100%, 0 0, 50% 58%, 100% 0, 100% 100%);
+}
+
+.recuerdos-envelope-front::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(34deg, transparent 49.7%, #fff3 50%, transparent 50.5%),
+    linear-gradient(-34deg, transparent 49.7%, #6e314017 50%, transparent 50.5%);
+  content: '';
+}
+
+.recuerdos-envelope-flap {
+  inset: 0 0 auto;
+  z-index: 4;
+  height: 61%;
+  transform: rotateX(0);
+  transform-origin: center top;
+  backface-visibility: hidden;
+  border-radius: .8rem .8rem 0 0;
+  background: linear-gradient(155deg, #f1c0aa, #d9928a 72%, #c87579);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  filter: drop-shadow(0 .12rem .12rem #64313c2a);
+  transition: transform .78s cubic-bezier(.22,.72,.2,1), filter .3s ease;
+}
+
+.recuerdos-envelope-label {
+  position: absolute;
+  bottom: .7rem;
+  left: 50%;
+  z-index: 5;
+  transform: translateX(-50%);
+  padding: .38rem .82rem;
+  border: 1px solid #fff9;
+  border-radius: 99rem;
+  color: #622f3d;
+  background: #fff4e8;
+  box-shadow: 0 .18rem .4rem #66334124;
+  font: 600 .9rem/1.3 'DM Sans', sans-serif;
+  white-space: nowrap;
+  transition: opacity .25s ease, transform .35s ease;
+}
+
+.recuerdos-envelope.is-open .recuerdos-envelope-flap {
+  z-index: 1;
+  transform: rotateX(180deg);
+  filter: drop-shadow(0 -.08rem .1rem #64313c24);
+}
+
+.recuerdos-envelope-scene.is-open .recuerdos-envelope {
+  animation: recuerdos-envelope-settle .72s .08s both;
+}
+
+.recuerdos-envelope.is-open .recuerdos-envelope-label {
+  opacity: .94;
+  transform: translateX(-50%) translateY(.12rem);
+}
+
+.recuerdos-seal {
+  position: absolute;
+  top: 49%;
+  left: 50%;
+  display: grid;
+  width: 2.75rem;
+  aspect-ratio: 1;
+  place-items: center;
+  transform: translate(-50%, -40%);
+  border: 2px solid #a96268;
+  border-radius: 43% 56% 54% 45%;
+  color: #f6d29b;
+  background: #86404f;
+  box-shadow: 0 .14rem .35rem #6f273a80;
+  font-size: 1.25rem;
+  transition: opacity .24s ease, transform .38s cubic-bezier(.2,.8,.2,1);
+}
+
+.recuerdos-envelope.is-open .recuerdos-seal {
+  opacity: 0;
+  transform: translate(-50%, -75%) rotate(18deg) scale(.35);
+}
+
+.recuerdos-envelope:focus-visible,
+.recuerdos-pin:focus-visible,
+.recuerdos-range:focus-visible,
+.recuerdos-note:focus-visible {
+  outline: 2px solid #704534;
+  outline-offset: 3px;
+}
+
+.recuerdos-envelope:focus-visible { outline-offset: 5px; }
+
+.recuerdos-letter,
+.recuerdos-caption,
+.recuerdos-capsule {
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid #e1c8b9;
+  border-radius: .65rem;
+  background: #fff8ee;
+}
+
+.recuerdos-letter:not(.recuerdos-envelope-letter) {
+  animation: recuerdos-reveal .4s ease both;
+}
+
+.recuerdos-envelope-letter {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 3%;
+  z-index: 2;
+  box-sizing: border-box;
+  width: 94%;
+  max-height: min(54vh, 22rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1rem clamp(.7rem, 2.5vw, .95rem);
+  border-color: #e0cdb5;
+  border-radius: .45rem .45rem .2rem .2rem;
+  background: repeating-linear-gradient(180deg, transparent 0 1.35rem, #977c6e20 1.35rem 1.4rem), #fffaf0;
+  box-shadow: 0 .65rem 1.2rem #552c3333;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(76%) rotate(-3deg) scale(.96);
+  transform-origin: center bottom;
+  transition: transform .92s cubic-bezier(.2,.9,.3,1.12), opacity .42s ease,
+    visibility 0s linear .92s;
+}
+
+.recuerdos-envelope-scene.is-open .recuerdos-envelope-letter {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) rotate(-1deg) scale(1);
+  transition-delay: .08s, .08s, 0s;
+}
+
+.recuerdos-envelope-scene.is-open .recuerdos-envelope-letter h3 {
+  animation: recuerdos-ink-appear .38s .28s both;
+}
+
+.recuerdos-envelope-scene.is-open .recuerdos-envelope-letter .recuerdos-copy {
+  animation: recuerdos-ink-appear .42s .38s both;
+}
+
+.recuerdos-letter h3,
+.recuerdos-caption h3,
+.recuerdos-scratch-title {
+  margin: 0 0 .35rem;
+  color: #663444;
+  font: 600 clamp(1.15rem, 4vw, 1.55rem)/1.2 'Playfair Display', Georgia, serif;
+}
+
+@keyframes recuerdos-reveal {
+  from { opacity: 0; transform: translateY(.6rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes recuerdos-envelope-settle {
+  0%, 100% { transform: translateY(0) scale(1); }
+  38% { transform: translateY(-.4rem) scale(1.015); }
+  72% { transform: translateY(.08rem) scale(.998); }
+}
+
+@keyframes recuerdos-ink-appear {
+  from { opacity: 0; transform: translateY(.3rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.recuerdos-date-ticket {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5.25rem;
+  max-width: 34rem;
+  min-height: 15rem;
+  margin: 1rem auto;
+  overflow: hidden;
+  border: 1px solid #9b596d;
+  border-radius: 1.1rem;
+  background:
+    radial-gradient(circle at 94% 8%, #e8c98254 0 .65rem, transparent .7rem),
+    linear-gradient(135deg, #fffdf6, #f8e8e8 70%, #efdce2);
+  color: #663444;
+  box-shadow: 0 .85rem 1.5rem #56324230, inset 0 0 0 4px #fffaf0b8;
+}
+
+.recuerdos-date-ticket::before {
+  position: absolute;
+  z-index: 1;
+  inset: .4rem;
+  border: 1px solid #b276824a;
+  border-radius: .8rem;
+  content: '';
+  pointer-events: none;
+}
+
+.recuerdos-date-ticket-main {
+  position: relative;
+  z-index: 0;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: .7rem;
+  padding: 1.5rem 1.45rem;
+}
+
+.recuerdos-date-ticket-kicker {
+  padding: .35rem .65rem;
+  border-radius: 999px;
+  background: #7b344f;
+  color: #fff6e9;
+  font: 800 .66rem/1.1 system-ui, sans-serif;
+  letter-spacing: .12em;
+}
+
+.recuerdos-date-ticket h3 {
+  margin: 0;
+  color: #71364d;
+  font: 600 clamp(1.3rem, 5.3vw, 1.8rem)/1.15 'Playfair Display', Georgia, serif;
+}
+
+.recuerdos-date-ticket-detail {
+  max-width: 26rem;
+  margin: 0;
+  color: #70505b;
+  line-height: 1.55;
+}
+
+.recuerdos-date-ticket-footer {
+  padding-top: .5rem;
+  border-top: 1px solid #c999a04d;
+  color: #835263;
+  font: 800 .6rem/1.4 system-ui, sans-serif;
+  letter-spacing: .09em;
+}
+
+.recuerdos-date-ticket-stub {
+  position: relative;
+  z-index: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: .85rem;
+  border-left: 2px dashed #f3d895;
+  background:
+    radial-gradient(circle at 50% 16%, #ffffff1d 0 .12rem, transparent .14rem),
+    radial-gradient(circle at 50% 84%, #ffffff1d 0 .12rem, transparent .14rem),
+    linear-gradient(160deg, #8b4059, #592b45);
+  color: #fff1dd;
+}
+
+.recuerdos-date-ticket-mark {
+  display: grid;
+  width: 3.15rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid #f8dda080;
+  border-radius: 50%;
+  background: #f8dda018;
+  color: #f5d58e;
+  font: 500 2.35rem/1 Georgia, serif;
+  text-shadow: 0 2px 8px #310e1a70;
+}
+
+@media (max-width: 380px) {
+  .recuerdos-date-ticket { grid-template-columns: minmax(0, 1fr) 4.4rem; min-height: 14rem; }
+  .recuerdos-date-ticket-main { gap: .55rem; padding: 1.1rem .9rem; }
+  .recuerdos-date-ticket-mark { width: 2.7rem; }
+}
+
+.recuerdos-scratch { margin: .85rem 0; }
+
+.recuerdos-scratch-title { text-align: center; }
+
+.recuerdos-scratch-instructions {
+  margin: .35rem 0 .85rem;
+  color: #765461;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.recuerdos-scratch-reasons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: scratch-reason;
+}
+
+.recuerdos-scratch-reason {
+  display: grid;
+  grid-template-columns: 1.55rem minmax(0, 1fr);
+  align-items: stretch;
+  gap: .45rem;
+  min-width: 0;
+  counter-increment: scratch-reason;
+}
+
+.recuerdos-scratch-reason::before {
+  display: grid;
+  width: 1.5rem;
+  align-self: center;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: #f6dfe5;
+  color: #8c435a;
+  content: counter(scratch-reason);
+  font: 700 .7rem/1 system-ui, sans-serif;
+  transition: background .25s, transform .25s;
+}
+
+.recuerdos-scratch-reason.is-revealed::before {
+  transform: scale(1.08);
+  background: #e7bfce;
+}
+
+.recuerdos-scratch-reason-text,
+.recuerdos-scratch-reason-cover {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  min-height: 4.35rem;
+  border: 1px solid #e6d1d1;
+  border-radius: .65rem;
+}
+
+.recuerdos-scratch-reason-text {
+  display: flex;
+  align-items: center;
+  padding: .55rem .65rem;
+  background: linear-gradient(145deg, #fffaf4, #f9edf0);
+  color: #694552;
+  font-size: .82rem;
+  line-height: 1.4;
+}
+
+.recuerdos-scratch-reason.is-revealed .recuerdos-scratch-reason-text {
+  animation: recuerdos-ink-appear .35s ease both;
+}
+
+.recuerdos-scratch-reason-cover {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  border-color: #bd914e;
+  background: linear-gradient(135deg, #9b642f, #f7dc91 24%, #bd873b 52%, #f6dfa0 77%, #a66d34);
+  box-shadow: inset 0 0 0 2px #fff9e275;
+  cursor: crosshair;
+}
+
+.recuerdos-scratch-reason-cover[hidden] { display: none; }
+.recuerdos-scratch-reason-cover:focus-visible { outline: 3px solid #8b4259; outline-offset: 2px; }
+
+.recuerdos-scratch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.recuerdos-scratch-canvas:active { cursor: grabbing; }
+
+.recuerdos-scratch-stamp {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  padding: .45rem .75rem;
+  transform: translate(-50%, -50%);
+  border: 1px solid #795025a8;
+  border-radius: 999px;
+  color: #51341f;
+  background: #fff4d9e8;
+  box-shadow: 0 .25rem .65rem #56351f35;
+  font: 800 .64rem/1 system-ui, sans-serif;
+  letter-spacing: .09em;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.recuerdos-scratch-progress {
+  margin: .8rem 0 0;
+  color: #795467;
+  font-size: .82rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.recuerdos-scratch-finale {
+  margin: .8rem 0 0;
+  padding: .8rem;
+  border: 1px solid #e6cbd3;
+  border-radius: .7rem;
+  background: #fff5f6;
+  color: #754157;
+  font: 600 1rem/1.45 'Playfair Display', Georgia, serif;
+  text-align: center;
+  animation: recuerdos-reveal .5s ease both;
+}
+
+.recuerdos-scratch-finale[hidden] { display: none; }
+
+.recuerdos-map {
+  position: relative;
+  min-height: clamp(12rem, 56vw, 15rem);
+  overflow: hidden;
+  margin: .85rem 0;
+  isolation: isolate;
+  border: 1px solid #cfb891;
+  border-radius: .65rem;
+  background:
+    radial-gradient(ellipse at 10% 104%, #7ba4a0 0 31%, transparent 31.5%),
+    radial-gradient(ellipse at 88% 12%, #b0b980 0 23%, transparent 23.5%),
+    radial-gradient(ellipse at 80% 94%, #d3c39a 0 26%, transparent 26.5%),
+    repeating-linear-gradient(35deg, #dcc29d32 0 1px, transparent 1px 13px),
+    #f3e6c8;
+}
+
+.recuerdos-map::before {
+  position: absolute;
+  top: 19%;
+  left: 15%;
+  width: 72%;
+  height: 60%;
+  z-index: -1;
+  transform: rotate(-7deg);
+  border: 2px dashed #8469569c;
+  border-radius: 42% 48% 35% 54%;
+  content: '';
+}
+
+.recuerdos-compass {
+  position: absolute;
+  top: .35rem;
+  right: .75rem;
+  color: #6f6544;
+  font-size: 2rem;
+}
+
+.recuerdos-pin {
+  position: absolute;
+  top: var(--pin-y);
+  left: var(--pin-x);
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 2px solid #fff7e9;
+  border-radius: 50%;
+  color: white;
+  background: #865269;
+  box-shadow: 0 .2rem .4rem #54313b55;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.recuerdos-pin[aria-pressed='true'] { background: #3e6360; }
+
+.recuerdos-capsule {
+  justify-items: start;
+  text-align: left;
+}
+
+.recuerdos-capsule-icon {
+  display: grid;
+  width: 2.5rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid #cfa867;
+  border-radius: 50%;
+  color: #886035;
+  background: #f7e3be;
+}
+
+.recuerdos-capsule label { color: #633846; font-weight: 700; }
+
+.recuerdos-note {
+  box-sizing: border-box;
+  width: 100%;
+  padding: .65rem .8rem;
+  border: 1px solid #b78b83;
+  border-radius: .45rem;
+  color: #432733;
+  background: #fffdf8;
+  font: inherit;
+  resize: vertical;
+}
+
+.recuerdos-date-rail {
+  width: 100%;
+  margin: .75rem 0;
+  padding: .75rem;
+  border: 1px solid #e1c8b9;
+  border-radius: .65rem;
+  background: linear-gradient(95deg, #fbebd0, #f5dcce);
+}
+
+.recuerdos-range {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  accent-color: #88445c;
+  cursor: pointer;
+}
+
+.recuerdos-stops {
+  display: grid;
+  grid-template-columns: repeat(var(--date-count, 3), minmax(0, 1fr));
+  gap: .35rem;
+  color: #6d4551;
+  font-size: .85rem;
+  overflow-wrap: anywhere;
+}
+
+.recuerdos-stops span:first-child { text-align: left; }
+.recuerdos-stops span:last-child { text-align: right; }
+.recuerdos-stops .is-active { color: #5c293d; font-weight: 700; }
+
+.recuerdos-media {
+  display: block;
+  max-width: 100%;
+  max-height: 18rem;
+  margin: .75rem auto 0;
+  border-radius: .45rem;
+}
+
+.recuerdos-flor-scene {
+  position: relative;
+  height: 15rem;
+  margin: .7rem 0 .8rem;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #e3c9c5;
+  border-radius: 1rem;
+  box-shadow: inset 0 0 0 #fff7d900;
+  transition: border-color .7s ease, box-shadow .7s ease;
+  background:
+    radial-gradient(circle at 78% 19%, #fff8d9 0 .22rem, transparent .28rem),
+    radial-gradient(circle at 20% 25%, #fff 0 .1rem, transparent .16rem),
+    linear-gradient(180deg, #edf6f2 0%, #fff6f0 76%, #dbe9d8 76% 100%);
+}
+
+.recuerdos-flor-scene::before {
+  position: absolute;
+  right: -12%;
+  bottom: -1.6rem;
+  left: -12%;
+  z-index: -1;
+  height: 4rem;
+  border-radius: 50% 50% 0 0;
+  background: linear-gradient(180deg, #b7cfad, #91b393);
+  content: '';
+}
+
+.recuerdos-flor-plant {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  transform-origin: 50% calc(100% - 1.75rem);
+}
+
+.recuerdos-flor-stem {
+  position: absolute;
+  bottom: 1.75rem;
+  left: 50%;
+  z-index: 1;
+  width: .48rem;
+  height: var(--flower-stem-height, 28px);
+  transform: translateX(-50%);
+  transform-origin: center bottom;
+  border-radius: 1rem;
+  background: linear-gradient(90deg, #527b58, #79a56d 55%, #527b58);
+  box-shadow: 0 0 .3rem #4f704536;
+  transition: height .75s cubic-bezier(.2,.8,.25,1);
+}
+
+.recuerdos-flor-leaf {
+  position: absolute;
+  bottom: var(--flower-leaf-bottom, 35px);
+  left: 50%;
+  z-index: 2;
+  width: 2.25rem;
+  height: 1.1rem;
+  border: 1px solid #648b60;
+  background: linear-gradient(135deg, #a4c68a, #6f9d70);
+  opacity: 0;
+  transition: opacity .35s, transform .55s cubic-bezier(.2,.8,.25,1);
+}
+
+.recuerdos-flor-leaf-left {
+  transform: translateX(-95%) rotate(-22deg) scale(.2);
+  transform-origin: right center;
+  border-radius: 100% 0 100% 0;
+}
+
+.recuerdos-flor-leaf-right {
+  transform: translateX(-5%) rotate(22deg) scale(.2) scaleX(-1);
+  transform-origin: left center;
+  border-radius: 100% 0 100% 0;
+}
+
+.recuerdos-flor-scene.is-growing .recuerdos-flor-leaf {
+  opacity: 1;
+}
+
+.recuerdos-flor-scene.is-growing .recuerdos-flor-leaf-left {
+  transform: translateX(-95%) rotate(-22deg) scale(1);
+}
+
+.recuerdos-flor-scene.is-growing .recuerdos-flor-leaf-right {
+  transform: translateX(-5%) rotate(22deg) scale(1) scaleX(-1);
+}
+
+.recuerdos-flor-scene[data-watered='1'] .recuerdos-flor-leaf {
+  transform: translateX(-95%) rotate(-22deg) scale(.62);
+}
+
+.recuerdos-flor-scene[data-watered='1'] .recuerdos-flor-leaf-right {
+  transform: translateX(-5%) rotate(22deg) scale(.62) scaleX(-1);
+}
+
+.recuerdos-flor-blossom {
+  position: absolute;
+  bottom: var(--flower-blossom-bottom, 24px);
+  left: 50%;
+  z-index: 3;
+  width: 4.1rem;
+  height: 4.1rem;
+  transform: translateX(-50%) scale(.42) rotate(-18deg);
+  transform-origin: 50% 68%;
+  transition: bottom .75s cubic-bezier(.2,.8,.25,1), transform .6s cubic-bezier(.2,.8,.25,1);
+}
+
+.recuerdos-flor-blossom::before,
+.recuerdos-flor-blossom::after {
+  position: absolute;
+  z-index: 2;
+  color: #f7d982;
+  font: 1rem/1 Georgia, serif;
+  opacity: 0;
+  pointer-events: none;
+  text-shadow: 0 0 .5rem #fff2bd;
+}
+
+.recuerdos-flor-blossom::before {
+  top: .2rem;
+  left: .1rem;
+  content: '✦';
+}
+
+.recuerdos-flor-blossom::after {
+  right: .05rem;
+  bottom: .3rem;
+  content: '✧';
+}
+
+.recuerdos-flor-petal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.55rem;
+  height: 1.95rem;
+  transform: translate(-50%, -50%) rotate(var(--petal-angle)) translateY(-.48rem) scale(.12);
+  transform-origin: center;
+  border: 1px solid #d88da3;
+  border-radius: 50% 50% 46% 46%;
+  background: linear-gradient(150deg, #fff1db, #eeb0c2 70%, #d98aa5);
+  box-shadow: 0 .12rem .3rem #7f496324;
+  opacity: .25;
+  transition: transform .62s cubic-bezier(.2,.8,.25,1) var(--petal-delay), opacity .35s ease var(--petal-delay);
+}
+
+.recuerdos-flor-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 1.2rem;
+  height: 1.2rem;
+  transform: translate(-50%, -50%) scale(.55);
+  place-items: center;
+  border: 1px solid #fff5c8;
+  border-radius: 50%;
+  color: #fff8dc;
+  background: radial-gradient(circle at 36% 30%, #f4d98a, #b77a49);
+  box-shadow: 0 0 .55rem #f4d98a99;
+  font-size: .72rem;
+  opacity: .7;
+  transition: transform .5s cubic-bezier(.2,.8,.25,1), opacity .4s;
+}
+
+.recuerdos-flor-scene.is-bloomed .recuerdos-flor-blossom {
+  transform: translateX(-50%) scale(1);
+  animation: recuerdos-flor-abrir .9s cubic-bezier(.2,.9,.2,1) both;
+}
+
+.recuerdos-flor-scene[data-watered='1'] .recuerdos-flor-blossom {
+  transform: translateX(-50%) scale(.64) rotate(-10deg);
+}
+
+.recuerdos-flor-scene[data-watered='2'] .recuerdos-flor-blossom {
+  transform: translateX(-50%) scale(.82) rotate(-5deg);
+}
+
+.recuerdos-flor-scene.is-bloomed .recuerdos-flor-petal {
+  animation: recuerdos-flor-petalo .72s cubic-bezier(.18,.9,.2,1) var(--petal-delay) both;
+}
+
+.recuerdos-flor-scene[data-watered='1'] .recuerdos-flor-petal {
+  transform: translate(-50%, -50%) rotate(var(--petal-angle)) translateY(-.62rem) scale(.34);
+  opacity: .5;
+}
+
+.recuerdos-flor-scene[data-watered='2'] .recuerdos-flor-petal {
+  transform: translate(-50%, -50%) rotate(var(--petal-angle)) translateY(-.78rem) scale(.62);
+  opacity: .76;
+}
+
+.recuerdos-flor-scene.is-bloomed {
+  border-color: #e7c985;
+  box-shadow: inset 0 0 2.8rem #fff7d978;
+}
+
+.recuerdos-flor-scene.is-bloomed .recuerdos-flor-plant {
+  animation: recuerdos-flor-brisa 3.8s ease-in-out infinite;
+}
+
+.recuerdos-flor-scene.is-bloomed .recuerdos-flor-blossom::before {
+  animation: recuerdos-flor-destello 1.1s ease-out .12s both;
+}
+
+.recuerdos-flor-scene.is-bloomed .recuerdos-flor-blossom::after {
+  animation: recuerdos-flor-destello 1.1s ease-out .34s both;
+}
+
+.recuerdos-flor-scene.is-bloomed .recuerdos-flor-center {
+  opacity: 1;
+  animation: recuerdos-flor-latido 1.8s ease-in-out infinite;
+}
+
+.recuerdos-flor-pot {
+  position: absolute;
+  bottom: .4rem;
+  left: 50%;
+  z-index: 4;
+  width: 3.6rem;
+  height: 1.8rem;
+  transform: translateX(-50%);
+  border: 1px solid #98644f;
+  border-radius: .25rem .25rem .75rem .75rem;
+  background: linear-gradient(90deg, #a76650, #d39469 45%, #a76650);
+  box-shadow: 0 .2rem .35rem #503c3040, inset 0 .22rem #f0c38b;
+}
+
+.recuerdos-flor-scene.is-bloomed .recuerdos-flor-pot {
+  box-shadow: 0 0 1rem #f4d98a4d, 0 .2rem .35rem #503c3040, inset 0 .22rem #f0c38b;
+}
+
+.recuerdos-flor-drops {
+  display: flex;
+  justify-content: center;
+  gap: .8rem;
+  margin: .4rem 0;
+}
+
+.recuerdos-flor-drop {
+  position: relative;
+  display: grid;
+  width: 2.7rem;
+  height: 2.7rem;
+  padding: 0;
+  place-items: center;
+  border: 1px solid #acd1ce;
+  border-radius: 50%;
+  color: #478b91;
+  background: #e6f6f4;
+  box-shadow: 0 .15rem .35rem #3e716027;
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: transform .22s, background .25s, box-shadow .25s;
+}
+
+.recuerdos-flor-drop::after {
+  position: absolute;
+  inset: 2px;
+  border: 1px solid #78bfc0;
+  border-radius: inherit;
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+}
+
+.recuerdos-flor-drop[aria-pressed='true']::after {
+  animation: recuerdos-flor-onda .68s ease-out;
+}
+
+.recuerdos-flor-drop:hover { transform: translateY(-2px); }
+.recuerdos-flor-drop[aria-pressed='true'] {
+  transform: translateY(1px) scale(.92);
+  background: #c5e8df;
+  box-shadow: inset 0 .15rem .3rem #3e71602a;
+}
+
+.recuerdos-flor-drop:focus-visible {
+  outline: 2px solid #704534;
+  outline-offset: 3px;
+}
+
+.recuerdos-flor-status { text-align: center; }
+
+.recuerdos-flor-reveal {
+  padding: .9rem 1rem;
+  border: 1px solid #e6cad0;
+  border-radius: .75rem;
+  background: linear-gradient(135deg, #fff7f0, #fff0f3);
+  animation: recuerdos-flor-mensaje .55s cubic-bezier(.2,.8,.25,1) both;
+}
+
+.recuerdos-flor-reveal h4 {
+  margin: 0 0 .35rem;
+  color: #713447;
+  font: 600 1.2rem/1.2 'Playfair Display', Georgia, serif;
+  text-align: center;
+}
+
+.recuerdos-flor-reveal .recuerdos-copy { margin: 0; }
+
+@keyframes recuerdos-flor-latido {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 .55rem #f4d98a99; }
+  50% { transform: translate(-50%, -50%) scale(1.16); box-shadow: 0 0 .9rem #f4d98ada; }
+}
+
+@keyframes recuerdos-flor-abrir {
+  0% { transform: translateX(-50%) scale(.42) rotate(-18deg); }
+  66% { transform: translateX(-50%) scale(1.12) rotate(5deg); }
+  84% { transform: translateX(-50%) scale(.96) rotate(-2deg); }
+  100% { transform: translateX(-50%) scale(1) rotate(0); }
+}
+
+@keyframes recuerdos-flor-petalo {
+  0% { transform: translate(-50%, -50%) rotate(var(--petal-angle)) translateY(-.48rem) scale(.12); opacity: .2; }
+  68% { transform: translate(-50%, -50%) rotate(var(--petal-angle)) translateY(-.98rem) scale(1.08); opacity: 1; }
+  100% { transform: translate(-50%, -50%) rotate(var(--petal-angle)) translateY(-.9rem) scale(1); opacity: 1; }
+}
+
+@keyframes recuerdos-flor-brisa {
+  0%, 100% { transform: rotate(-1.4deg); }
+  50% { transform: rotate(1.4deg); }
+}
+
+@keyframes recuerdos-flor-destello {
+  0% { transform: translateY(.3rem) scale(.2) rotate(-25deg); opacity: 0; }
+  35% { opacity: 1; }
+  100% { transform: translateY(-1.1rem) scale(1.1) rotate(25deg); opacity: 0; }
+}
+
+@keyframes recuerdos-flor-onda {
+  0% { transform: scale(.72); opacity: .8; }
+  100% { transform: scale(1.28); opacity: 0; }
+}
+
+@keyframes recuerdos-flor-mensaje {
+  from { transform: translateY(8px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recuerdos-letter { animation: none; }
+  .recuerdos-scratch-reason::before { transition: none; }
+  .recuerdos-scratch-reason-text,
+  .recuerdos-scratch-finale { animation: none !important; }
+  .recuerdos-flor-scene *, .recuerdos-flor-reveal { animation: none !important; transition: none !important; }
+  .recuerdos-flor-drop::after { animation: none !important; }
+  .recuerdos-envelope-scene.is-open .recuerdos-envelope,
+  .recuerdos-envelope-letter h3,
+  .recuerdos-envelope-letter .recuerdos-copy { animation: none; }
+  .recuerdos-envelope-scene,
+  .recuerdos-envelope-letter,
+  .recuerdos-envelope-flap,
+  .recuerdos-envelope-label,
+  .recuerdos-seal { transition: none; }
+}
+
+@media (max-width: 475px) {
+  .recuerdos-scratch-reasons { grid-template-columns: 1fr; }
+  .recuerdos-envelope { width: min(100%, 20rem); height: 10.8rem; min-height: 10.8rem; }
+  .recuerdos-envelope-letter { max-height: min(54vh, 22rem); padding: .75rem .65rem; }
+  .recuerdos-envelope-letter .recuerdos-copy { font-size: .82rem; line-height: 1.4; }
+  .recuerdos-flor-scene { height: 12rem; }
+}
